@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto'
 import { mkdirSync, readFileSync, writeFileSync, existsSync, renameSync } from 'node:fs'
 import { join } from 'node:path'
 import { validate } from '../src/jobs.js'
-import examples from './examples.json' with { type: 'json' }
+const examples = JSON.parse(readFileSync('server/examples.json', 'utf8'))
 
 export function createApi(directory = process.env.DATA_DIR || 'data', seed = examples) {
   const api = express.Router()
@@ -24,7 +24,7 @@ export function createApi(directory = process.env.DATA_DIR || 'data', seed = exa
   })
 
   api.param('id', (req, res, next, id) => {
-    req.job = req.jobs.find(job => job.id === id)
+    req.job = req.jobs.find((job) => job.id === id)
     if (!req.job) return res.status(404).json({ error: 'Application not found.' })
     next()
   })
@@ -53,7 +53,7 @@ export function createApi(directory = process.env.DATA_DIR || 'data', seed = exa
   })
 
   api.delete('/:id', (req, res) => {
-    save(req.jobs.filter(job => job.id !== req.params.id))
+    save(req.jobs.filter((job) => job.id !== req.params.id))
     res.json({ id: req.params.id })
   })
 

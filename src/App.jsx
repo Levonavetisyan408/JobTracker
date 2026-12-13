@@ -1,34 +1,49 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
+import { HashRouter, Navigate, NavLink, Routes, Route, Link } from 'react-router-dom'
+import { BriefcaseBusiness, LayoutList, ChartNoAxesColumn } from 'lucide-react'
+import { JobsProvider } from './JobsContext'
+import Applications from './pages/Applications'
+import Details from './pages/Details'
+import JobForm from './pages/JobForm'
+import Results from './pages/Results'
+import { Missing } from './components/JobInfo'
 import './App.css'
 
-function App() {
-  const [count, setCount] = useState(0)
-
+export default function App() {
   return (
-    <div className="App">
-      <div>
-        <a href="https://vitejs.dev" target="_blank">
-          <img src="/vite.svg" className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://reactjs.org" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </div>
+    <HashRouter>
+      <header>
+        <div className="wrap">
+          <Link className="brand" to="/jobs">
+            <i>
+              <BriefcaseBusiness />
+            </i>
+            JobTrack
+          </Link>
+          <nav>
+            <NavLink to="/jobs">
+              <LayoutList />
+              Applications
+            </NavLink>
+            <NavLink to="/results">
+              <ChartNoAxesColumn />
+              Results
+            </NavLink>
+          </nav>
+        </div>
+      </header>
+      <main className="wrap">
+        <JobsProvider>
+          <Routes>
+            <Route path="/" element={<Navigate replace to="/jobs" />} />
+            <Route path="/jobs" element={<Applications />} />
+            <Route path="/jobs/new" element={<JobForm />} />
+            <Route path="/jobs/:id" element={<Details />} />
+            <Route path="/jobs/:id/edit" element={<JobForm />} />
+            <Route path="/results" element={<Results />} />
+            <Route path="*" element={<Missing />} />
+          </Routes>
+        </JobsProvider>
+      </main>
+    </HashRouter>
   )
 }
-
-export default App

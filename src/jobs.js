@@ -11,8 +11,11 @@ export function validate(job) {
 
   // Check the calendar too, because JavaScript can roll February 30 into March.
   const date = new Date(job.date)
-  if (!/^[1-9]\d{3}-\d\d-\d\d$/.test(job.date) ||
-      isNaN(date.getTime()) || date.toISOString().slice(0,10) !== job.date) {
+  if (
+    !/^[1-9]\d{3}-\d\d-\d\d$/.test(job.date) ||
+    isNaN(date.getTime()) ||
+    date.toISOString().slice(0, 10) !== job.date
+  ) {
     errors.date = 'Choose a valid application date.'
   }
   if (!stages.includes(job.stage)) errors.stage = 'Choose a stage.'
@@ -25,6 +28,6 @@ export function summary(jobs) {
 
   const total = jobs.length
   const replies = total - counts.Sent
-  const rate = total === 0 ? 0 : Math.round(100 * replies / total)
+  const rate = total === 0 ? 0 : Math.round((100 * replies) / total)
   return { counts, total, replies, rate }
 }
