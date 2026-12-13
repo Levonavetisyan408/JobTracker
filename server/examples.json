@@ -1,0 +1,58 @@
+[
+  {
+    "id": "cf6bbad3-6668-4ae8-bc7e-baaf89de9c31",
+    "company": "Linear",
+    "role": "Frontend Engineer",
+    "stage": "Interview",
+    "date": "2026-11-28"
+  },
+  {
+    "id": "982c72e1-8a9c-47d1-a0e3-7557eeaefebe",
+    "company": "Figma",
+    "role": "Product Designer",
+    "stage": "Sent",
+    "date": "2026-11-26"
+  },
+  {
+    "id": "2069839e-d70b-49a4-9db9-4b4a0f124074",
+    "company": "Notion",
+    "role": "Software Engineer",
+    "stage": "Offer",
+    "date": "2026-11-24"
+  },
+  {
+    "id": "c615918e-7e34-4758-beff-e98d42715fbf",
+    "company": "Stripe",
+    "role": "DevOps Intern",
+    "stage": "Sent",
+    "date": "2026-11-22"
+  },
+  {
+    "id": "23a887e1-315a-4e81-adec-c4eed3502005",
+    "company": "Spotify",
+    "role": "Data Analyst",
+    "stage": "Rejected",
+    "date": "2026-11-20"
+  },
+  {
+    "id": "c10d5332-c2ef-4b25-be1d-112cbc000802",
+    "company": "Vercel",
+    "role": "Cloud Engineer",
+    "stage": "Interview",
+    "date": "2026-11-18"
+  },
+  {
+    "id": "1e0f9c12-545e-4eb7-87d9-31bf4f4a6a4b",
+    "company": "Dropbox",
+    "role": "Platform Engineer",
+    "stage": "Sent",
+    "date": "2026-11-16"
+  },
+  {
+    "id": "49dce686-c088-420c-852b-5f7a89053d67",
+    "company": "Slack",
+    "role": "UX Researcher",
+    "stage": "Sent",
+    "date": "2026-11-14"
+  }
+]
